@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元日 | 王安石 | 詩詞學習</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .author {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.3);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover, .nav-tab.active {
+            background: white;
+            color: #ff6b6b;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Learn Tab Styles */
+        .poem-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+        
+        .poem-title {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        
+        .poem-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .poem-line {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .poem-char {
+            font-size: 2.5rem;
+            color: #333;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            min-width: 60px;
+        }
+        
+        .poem-char:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .poem-char.playing {
+            background: #feca57;
+            color: white;
+            animation: pulse 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #ff6b6b;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Meaning Tab Styles */
+        .meaning-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+        
+        .meaning-card h2 {
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .meaning-item {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 8px;
+        }
+        
+        .meaning-item:last-child {
+            border-bottom: none;
+        }
+        
+        .meaning-line {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .meaning-text {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        /* Quiz Tab Styles */
+        .quiz-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .quiz-card h2 {
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-question {
+            font-size: 1.5rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            padding: 15px 20px;
+            border: 2px solid #ff6b6b;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .quiz-option:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .quiz-option.correct {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: white;
+        }
+        
+        .quiz-option.wrong {
+            background: #f44336;
+            border-color: #f44336;
+            color: white;
+        }
+        
+        .quiz-score {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-top: 20px;
+        }
+        
+        /* Ordering Game Styles */
+        .order-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .order-card h2 {
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        #poem-display {
+            min-height: 200px;
+            background: rgba(255,107,107,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .poem-line-display {
+            background: rgba(255,107,107,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #instruction {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        #line-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+        }
+        
+        .line-option {
+            padding: 15px 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .line-option:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 0 20px rgba(255,107,107,0.5);
+        }
+        
+        .line-option:active {
+            transform: scale(0.98);
+        }
+        
+        .line-option.hidden {
+            transform: scale(0);
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+        
+        .line-option.shake {
+            animation: shake 0.4s;
+        }
+        
+        #win-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        #win-message h2 {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            text-shadow: 0 0 15px rgba(76,175,80,0.5);
+        }
+        
+        #win-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-secondary {
+            background: #feca57;
+            color: #333;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .poem-title { font-size: 2.5rem; }
+            .poem-char { font-size: 2rem; min-width: 50px; }
+            .poem-line { gap: 10px; }
+            .nav-tab { padding: 10px 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧧 元日</h1>
+        <p class="author">宋 · 王安石</p>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('learn')">📖 朗讀</button>
+            <button class="nav-tab" onclick="showTab('meaning')">💡 釋義</button>
+            <button class="nav-tab" onclick="showTab('order')">🧩 排序</button>
+            <button class="nav-tab" onclick="showTab('quiz')">🎮 測驗</button>
+        </div>
+        
+        <!-- Learn Tab -->
+        <div id="learn" class="tab-content active">
+            <div class="poem-card">
+                <div class="poem-title">元日</div>
+                <div class="poem-lines">
+                    <div class="poem-line">
+                        <span class="poem-char" onclick="playChar(this, '爆')">爆</span>
+                        <span class="poem-char" onclick="playChar(this, '竹')">竹</span>
+                        <span class="poem-char" onclick="playChar(this, '聲')">聲</span>
+                        <span class="poem-char" onclick="playChar(this, '中')">中</span>
+                        <span class="poem-char" onclick="playChar(this, '一')">一</span>
+                        <span class="poem-char" onclick="playChar(this, '歲')">歲</span>
+                        <span class="poem-char" onclick="playChar(this, '除')">除</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="poem-char" onclick="playChar(this, '春')">春</span>
+                        <span class="poem-char" onclick="playChar(this, '風')">風</span>
+                        <span class="poem-char" onclick="playChar(this, '送')">送</span>
+                        <span class="poem-char" onclick="playChar(this, '暖')">暖</span>
+                        <span class="poem-char" onclick="playChar(this, '入')">入</span>
+                        <span class="poem-char" onclick="playChar(this, '屠')">屠</span>
+                        <span class="poem-char" onclick="playChar(this, '蘇')">蘇</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="poem-char" onclick="playChar(this, '千')">千</span>
+                        <span class="poem-char" onclick="playChar(this, '門')">門</span>
+                        <span class="poem-char" onclick="playChar(this, '萬')">萬</span>
+                        <span class="poem-char" onclick="playChar(this, '戶')">戶</span>
+                        <span class="poem-char" onclick="playChar(this, '曈')">曈</span>
+                        <span class="poem-char" onclick="playChar(this, '曈')">曈</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="poem-char" onclick="playChar(this, '總')">總</span>
+                        <span class="poem-char" onclick="playChar(this, '把')">把</span>
+                        <span class="poem-char" onclick="playChar(this, '新')">新</span>
+                        <span class="poem-char" onclick="playChar(this, '桃')">桃</span>
+                        <span class="poem-char" onclick="playChar(this, '換')">換</span>
+                        <span class="poem-char" onclick="playChar(this, '舊')">舊</span>
+                        <span class="poem-char" onclick="playChar(this, '符')">符</span>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn" onclick="playFullPoem()">🔊 朗讀全詩</button>
+            </div>
+        </div>
+        
+        <!-- Meaning Tab -->
+        <div id="meaning" class="tab-content">
+            <div class="meaning-card">
+                <h2>💡 詩詞釋義</h2>
+                <div class="meaning-item">
+                    <div class="meaning-line">爆竹聲中一歲除</div>
+                    <div class="meaning-text">在爆竹聲中，送走了舊年，迎來了新的一年</div>
+                </div>
+                <div class="meaning-item">
+                    <div class="meaning-line">春風送暖入屠蘇</div>
+                    <div class="meaning-text">春天的暖風吹進了屠蘇酒裡（屠蘇是一種酒）</div>
+                </div>
+                <div class="meaning-item">
+                    <div class="meaning-line">千門萬戶曈曈日</div>
+                    <div class="meaning-text">家家戶戶都沐浴在明亮的陽光中</div>
+                </div>
+                <div class="meaning-item">
+                    <div class="meaning-line">總把新桃換舊符</div>
+                    <div class="meaning-text">都把新的桃符換上，貼在門上驅邪</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ordering Game Tab -->
+        <div id="order" class="tab-content">
+            <div class="order-card">
+                <h2>🧩 詩句排序</h2>
+                <div id="instruction">請點第一句</div>
+                <div id="poem-display"></div>
+                <div id="line-options"></div>
+                <div id="win-message">
+                    <h2>🎉 完成！</h2>
+                    <p style="font-size: 1.2rem; color: #666;">太棒了！背誦成功！</p>
+                    <div id="win-buttons">
+                        <button class="btn" onclick="initializeOrderGame()">再玩一次</button>
+                        <button class="btn btn-secondary" onclick="showTab('learn'); event.target.classList.add('active');">朗讀全詩</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Tab -->
+        <div id="quiz" class="tab-content">
+            <div class="quiz-card">
+                <h2>🎮 測驗</h2>
+                <div class="quiz-question" id="quizQuestion">詩詞測驗</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-score" id="quizScore">得分: 0</div>
+                <div style="text-align: center;">
+                    <button class="btn" onclick="startQuiz()">開始測驗</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Poem Ordering Game
+        const POEM = [
+            { id: 1, text: '爆竹聲中一歲除' },
+            { id: 2, text: '春風送暖入屠蘇' },
+            { id: 3, text: '千門萬戶曈曈日' },
+            { id: 4, text: '總把新桃換舊符' }
+        ];
+        
+        const INSTRUCTIONS = [
+            '請點第一句',
+            '請點第二句',
+            '請點第三句',
+            '請點最後一句'
+        ];
+        
+        let currentLineIndex = 0;
+        
+        function initializeOrderGame() {
+            currentLineIndex = 0;
+            const poemDisplay = document.getElementById('poem-display');
+            const lineOptionsEl = document.getElementById('line-options');
+            const instructionEl = document.getElementById('instruction');
+            const winMessageEl = document.getElementById('win-message');
+            
+            poemDisplay.innerHTML = '';
+            lineOptionsEl.innerHTML = '';
+            instructionEl.style.display = 'block';
+            lineOptionsEl.style.display = 'flex';
+            winMessageEl.style.display = 'none';
+            
+            const shuffledPoem = [...POEM].sort(() => Math.random() - 0.5);
+            shuffledPoem.forEach(line => {
+                const lineDiv = document.createElement('div');
+                lineDiv.textContent = line.text;
+                lineDiv.className = 'line-option';
+                lineDiv.dataset.lineId = line.id;
+                lineDiv.addEventListener('click', handleLineClick);
+                lineOptionsEl.appendChild(lineDiv);
+            });
+            
+            updateOrderInstruction();
+        }
+        
+        function updateOrderInstruction() {
+            document.getElementById('instruction').textContent = INSTRUCTIONS[currentLineIndex];
+        }
+        
+        function handleLineClick(event) {
+            const clickedLine = event.target;
+            if (clickedLine.classList.contains('hidden')) return;
+            
+            const clickedId = parseInt(clickedLine.dataset.lineId);
+            const correctId = POEM[currentLineIndex].id;
+            
+            if (clickedId === correctId) {
+                clickedLine.classList.add('hidden');
+                
+                const poemDisplay = document.getElementById('poem-display');
+                const displayLine = document.createElement('div');
+                displayLine.textContent = clickedLine.textContent;
+                displayLine.className = 'poem-line-display';
+                poemDisplay.appendChild(displayLine);
+                
+                currentLineIndex++;
+                
+                if (currentLineIndex < POEM.length) {
+                    updateOrderInstruction();
+                } else {
+                    showWinMessage();
+                }
+            } else {
+                clickedLine.classList.add('shake');
+                setTimeout(() => clickedLine.classList.remove('shake'), 400);
+            }
+        }
+        
+        function showWinMessage() {
+            document.getElementById('instruction').style.display = 'none';
+            document.getElementById('line-options').style.display = 'none';
+            document.getElementById('win-message').style.display = 'flex';
+        }
+        
+        // Tab Navigation
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (event && event.target) event.target.classList.add('active');
+            
+            if (tabId === 'order') {
+                initializeOrderGame();
+            }
+        }
+        
+        // Audio Functions
+        function playChar(element, char) {
+            element.classList.add('playing');
+            setTimeout(() => element.classList.remove('playing'), 500);
+        }
+        
+        function playFullPoem() {
+            const chars = ['爆','竹','聲','中','一','歲','除','春','風','送','暖','入','屠','蘇','千','門','萬','戶','曈','曈','日','總','把','新','桃','換','舊','符'];
+            let i = 0;
+            
+            function playNext() {
+                if (i < chars.length) {
+                    i++;
+                    setTimeout(playNext, 300);
+                }
+            }
+            playNext();
+        }
+        
+        // Quiz Functions
+        const quizData = [
+            {
+                question: "《元日》的作者是？",
+                options: ["李白", "王安石", "杜甫", "蘇軾"],
+                answer: 1
+            },
+            {
+                question: "「爆竹聲中一歲除」的「除」意思是？",
+                options: ["去除", "過去", "除去", "清除"],
+                answer: 1
+            },
+            {
+                question: "「屠蘇」是指什麼？",
+                options: ["房屋", "一種酒", "藥物", "服飾"],
+                answer: 1
+            },
+            {
+                question: "「曈曈日」描寫的是什麼？",
+                options: ["月光", "陽光", "火光", "燭光"],
+                answer: 1
+            },
+            {
+                question: "詩中提到的春節習俗不包括？",
+                options: ["放鞭炮", "喝酒", "貼春聯", "賞月"],
+                answer: 3
+            }
+        ];
+        
+        let score = 0;
+        let quizIndex = 0;
+        let currentQuiz = [];
+        
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        function startQuiz() {
+            score = 0;
+            quizIndex = 0;
+            currentQuiz = shuffleArray(quizData).slice(0, 5);
+            document.getElementById('quizScore').textContent = '得分: 0';
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            if (quizIndex >= currentQuiz.length) {
+                document.getElementById('quizQuestion').textContent = '🎉 完成！';
+                document.getElementById('quizOptions').innerHTML = `
+                    <p style="text-align:center; font-size: 1.5rem;">最終得分: ${score} / ${currentQuiz.length}</p>
+                `;
+                return;
+            }
+            
+            const q = currentQuiz[quizIndex];
+            document.getElementById('quizQuestion').textContent = q.question;
+            
+            const optionsHtml = q.options.map((opt, i) => 
+                `<button class="quiz-option" onclick="checkAnswer(${i})">${opt}</button>`
+            ).join('');
+            
+            document.getElementById('quizOptions').innerHTML = optionsHtml;
+        }
+        
+        function checkAnswer(selected) {
+            const q = currentQuiz[quizIndex];
+            const buttons = document.querySelectorAll('.quiz-option');
+            
+            buttons.forEach((btn, i) => {
+                btn.style.pointerEvents = 'none';
+                if (i === q.answer) {
+                    btn.classList.add('correct');
+                } else if (i === selected) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            if (selected === q.answer) {
+                score++;
+                document.getElementById('quizScore').textContent = `得分: ${score}`;
+            }
+            
+            quizIndex++;
+            setTimeout(showQuestion, 1500);
+        }
+    </script>
+</body>
+</html>
